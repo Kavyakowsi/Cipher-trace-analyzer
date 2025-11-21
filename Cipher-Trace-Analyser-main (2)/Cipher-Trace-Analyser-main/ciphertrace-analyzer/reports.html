@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - CipherTrace Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">CipherTrace Analyzer</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="analysis.html" class="nav-link">Forensic Analysis</a></li>
+                    <li><a href="malware-scan.html" class="nav-link">Malware Scan</a></li>
+                    <li><a href="recovery.html" class="nav-link">Data Recovery</a></li>
+                    <li><a href="reports.html" class="nav-link active">Reports</a></li>
+                </ul>
+            </nav>
+            <div class="auth-section">
+                <div class="auth-buttons" id="authButtons">
+                    <a href="login.html" class="btn btn-secondary">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar">U</div>
+                    <div>
+                        <div id="userName">User</div>
+                        <a href="#" id="logoutBtn" style="color: white; font-size: 0.8rem;">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main class="reports-page">
+            <h1>Forensic Reports</h1>
+            <p class="subtitle">NIST-compliant analysis reports and documentation</p>
+            
+            <div class="reports-grid" id="reportsGrid">
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>Case CT-2023-001</h3>
+                        <span class="report-status completed">Completed</span>
+                    </div>
+                    <div class="report-info">
+                        <div class="report-date">Created: 2023-11-15</div>
+                        <div class="report-analyst">Analyst: John Smith</div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-secondary btn-small">View</button>
+                        <button class="btn btn-primary btn-small">Export PDF</button>
+                    </div>
+                </div>
+                
+                <!-- More report cards will be populated dynamically -->
+            </div>
+            
+            <div class="no-reports" id="noReports">
+                <div class="empty-icon">📊</div>
+                <h3>No Reports Generated</h3>
+                <p>Start by analyzing files to generate forensic reports</p>
+                <a href="analysis.html" class="btn btn-primary">Begin Analysis</a>
+            </div>
+        </main>
+        
+        <!-- <footer>
+            <p>CipherTrace Analyzer &copy; 2023 | NIST-Compliant Digital Forensic Platform</p>
+        </footer> -->
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/report-generator.js"></script>
+</body>
+</html>

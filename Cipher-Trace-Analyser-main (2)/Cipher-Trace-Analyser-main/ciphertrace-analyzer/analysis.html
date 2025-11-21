@@ -1,0 +1,227 @@
+// Add this at the top of each protected page's script section
+document.addEventListener('DOMContentLoaded', function() {
+    // Check authentication immediately
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUser) {
+        // Show protected overlay and redirect
+        showProtectedOverlay();
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 2000);
+    }
+});
+
+function showProtectedOverlay() {
+    const overlay = document.createElement('div');
+    overlay.className = 'protected-overlay';
+    overlay.innerHTML = `
+        <div class="protected-content">
+            <h2>🔒 Authentication Required</h2>
+            <p>You need to be logged in to access this page. Redirecting to login...</p>
+            <div class="loading-spinner"></div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Analysis - CipherTrace Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">CipherTrace Analyzer</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="analysis.html" class="nav-link active">Forensic Analysis</a></li>
+                    <li><a href="malware-scan.html" class="nav-link">Malware Scan</a></li>
+                    <li><a href="recovery.html" class="nav-link">Data Recovery</a></li>
+                    <li><a href="reports.html" class="nav-link">Reports</a></li>
+                </ul>
+            </nav>
+            <div class="auth-section">
+                <div class="auth-buttons" id="authButtons">
+                    <a href="login.html" class="btn btn-secondary">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar">U</div>
+                    <div>
+                        <div id="userName">User</div>
+                        <a href="#" id="logoutBtn" style="color: white; font-size: 0.8rem;">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main class="analysis-page">
+            <div class="analysis-header">
+                <h1>Digital Forensic Analysis</h1>
+                <p class="subtitle">Advanced file structure analysis with forensic-grade capabilities</p>
+                <div class="case-info" id="caseInfo" style="display: none;">
+                    <div class="case-id">Case: <span id="currentCaseId">CT-2023-001</span></div>
+                    <div class="analyst">Analyst: <span id="currentAnalyst">Digital Forensics Unit</span></div>
+                </div>
+            </div>
+            
+            <!-- Chain of Custody Section -->
+            <section class="custody-section" id="custodySection" style="display: none;">
+                <h2>🔗 Chain of Custody</h2>
+                <div class="custody-timeline" id="custodyTimeline">
+                    <!-- Custody events will be populated here -->
+                </div>
+            </section>
+
+            <!-- Quick Actions Toolbar -->
+            <div class="quick-actions">
+                <button class="action-btn" id="newCaseBtn" data-tooltip="Start New Forensic Case">
+                    <span class="action-icon">🆕</span>
+                    New Case
+                </button>
+                <button class="action-btn" id="bulkAnalyzeBtn" data-tooltip="Analyze Multiple Files">
+                    <span class="action-icon">📁</span>
+                    Bulk Analysis
+                </button>
+                <button class="action-btn" id="compareBtn" data-tooltip="Compare Multiple Files">
+                    <span class="action-icon">⚖️</span>
+                    Compare
+                </button>
+                <button class="action-btn" id="exportReportBtn" data-tooltip="Generate Forensic Report">
+                    <span class="action-icon">📊</span>
+                    Export Report
+                </button>
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">🔍</div>
+                <div class="upload-text">Drop forensic evidence for analysis</div>
+                <div class="upload-subtext">Supports single files, disk images, and memory dumps</div>
+                <div class="upload-formats">
+                    <span class="format-tag">Executables</span>
+                    <span class="format-tag">Documents</span>
+                    <span class="format-tag">Disk Images</span>
+                    <span class="format-tag">Memory Dumps</span>
+                    <span class="format-tag">Network Packets</span>
+                </div>
+            </div>
+            
+            <input type="file" class="file-input" id="fileInput" multiple>
+            <!-- <input type="file" class="file-input" id="fileInput" multiple> -->
+            
+            <div class="file-info" id="fileInfo">
+                <div class="file-icon">📄</div>
+                <div class="file-details">
+                    <div class="file-name" id="fileName">No evidence selected</div>
+                    <div class="file-size" id="fileSize">-</div>
+                    <div class="file-hash" id="fileHash">-</div>
+                </div>
+                <div class="file-actions">
+                    <button class="btn btn-secondary btn-small" id="verifyIntegrityBtn">Verify Integrity</button>
+                    <button class="btn btn-secondary btn-small" id="extractMetadataBtn">Extract Metadata</button>
+                </div>
+            </div>
+
+            <!-- Analysis Mode Selection -->
+            <div class="analysis-modes">
+                <h3>Analysis Mode</h3>
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="analysisMode" value="quick" checked>
+                        <span class="mode-label">Quick Scan</span>
+                        <span class="mode-desc">Basic file properties and hashes</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="analysisMode" value="deep">
+                        <span class="mode-label">Deep Forensic</span>
+                        <span class="mode-desc">Complete structural and cryptographic analysis</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="analysisMode" value="malware">
+                        <span class="mode-label">Malware Analysis</span>
+                        <span class="mode-desc">Threat detection and behavioral analysis</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="analysisMode" value="recovery">
+                        <span class="mode-label">Data Recovery</span>
+                        <span class="mode-desc">File carving and data reconstruction</span>
+                    </label>
+                </div>
+            </div>
+            <!-- Add this after the quick actions toolbar -->
+<div class="bulk-analysis-section" id="bulkAnalysisSection" style="display: none;">
+    <h3>📁 Bulk Analysis</h3>
+    <div class="bulk-files-list" id="bulkFilesList">
+        <!-- Bulk files will be listed here -->
+    </div>
+    <div class="bulk-actions">
+        <button class="btn btn-secondary" id="clearBulkBtn">Clear All</button>
+        <button class="btn btn-primary" id="startBulkAnalysisBtn">Analyze All Files</button>
+    </div>
+</div>
+
+<div class="compare-section" id="compareSection" style="display: none;">
+    <h3>⚖️ File Comparison</h3>
+    <div class="compare-files-list" id="compareFilesList">
+        <!-- Files for comparison will be listed here -->
+    </div>
+    <div class="compare-actions">
+        <button class="btn btn-secondary" id="clearCompareBtn">Clear Comparison</button>
+        <button class="btn btn-primary" id="startCompareBtn">Compare Selected Files</button>
+    </div>
+</div>
+
+<!-- Add this modal for comparison results -->
+<div class="modal" id="compareModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>File Comparison Results</h2>
+            <span class="close-modal">&times;</span>
+        </div>
+        <div class="modal-body" id="compareModalBody">
+            <!-- Comparison results will be displayed here -->
+        </div>
+    </div>
+</div>
+            
+            <button class="btn btn-primary btn-full" id="analyzeBtn">Begin Forensic Analysis</button>
+            
+            <div class="analysis-status" id="analysisStatus">
+                <div class="spinner"></div>
+                <div id="statusMessage">Initializing forensic analysis engine...</div>
+                <div class="progress-steps">
+                    <div class="progress-step active">Evidence Acquisition</div>
+                    <div class="progress-step">Integrity Verification</div>
+                    <div class="progress-step">Threat Analysis</div>
+                    <div class="progress-step">Cryptographic Analysis</div>
+                    <div class="progress-step">Structural Analysis</div>
+                    <div class="progress-step">Report Generation</div>
+                </div>
+                <div class="analysis-progress">
+                    <div class="progress-bar">
+                        <div class="progress" id="analysisProgressBar"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </div>
+            
+            <div class="results" id="results">
+                <!-- Results sections will be populated by JavaScript -->
+            </div>
+        </main>
+        
+        <!-- <footer>
+            <p>CipherTrace Analyzer &copy; 2025 | NIST-Compliant Digital Forensic Platform</p>
+        </footer> -->
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/forensic.js"></script>
+    <script src="js/malware-detection.js"></script>
+    <script src="js/recovery-engine.js"></script>
+    <script src="js/report-generator.js"></script>
+</body>
+</html>
